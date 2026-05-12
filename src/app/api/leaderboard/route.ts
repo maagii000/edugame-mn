@@ -51,7 +51,7 @@ export async function GET(req: Request) {
           .order("xp", { ascending: false });
 
         if (userSchool) {
-          query = query.eq("school", userSchool);
+          query = query.eq("aimag", userSchool);
         }
 
         return query;
