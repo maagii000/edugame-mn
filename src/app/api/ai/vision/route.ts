@@ -2,6 +2,10 @@ import { NextResponse } from "next/server";
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 
+function getErrorMessage(error: unknown) {
+  return error instanceof Error ? error.message : "Unexpected server error.";
+}
+
 export async function POST(req: Request) {
   try {
     const { imageBase64, mimeType } = await req.json();
@@ -61,8 +65,8 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ text: extractedText });
 
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Error in vision route:", error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ error: getErrorMessage(error) }, { status: 500 });
   }
 }

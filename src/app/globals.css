@@ -1,24 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0A0A1A;
-  --foreground: #E2E8F0;
-  
-  --primary: #9D4EDD;
-  --primary-foreground: #FFFFFF;
-  
-  --secondary: #240046;
-  --secondary-foreground: #FFFFFF;
-  
-  --accent: #FFB703; /* Gold */
-  --accent-foreground: #000000;
-  
-  --card: #101026;
-  --card-border: #2D1B4E;
-  
-  --success: #06D6A0;
-  --error: #EF476F;
-  --warning: #FFD166;
+  --background: #f7f8fc;
+  --foreground: #0f172a;
+
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+
+  --secondary: #e9eefb;
+  --secondary-foreground: #111827;
+
+  --accent: #0ea5a5;
+  --accent-foreground: #ffffff;
+
+  --card: #ffffff;
+  --card-border: #dbe3f3;
+
+  --success: #10b981;
+  --error: #ef4444;
+  --warning: #f59e0b;
 }
 
 @theme inline {
@@ -35,14 +35,173 @@
   --color-success: var(--success);
   --color-error: var(--error);
   --color-warning: var(--warning);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-montserrat);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-  background-image: radial-gradient(circle at top, #1a0b2e 0%, #0A0A1A 60%);
-  background-attachment: fixed;
+  font-family: var(--font-inter), "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-montserrat), "Segoe UI", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* ===== Skeleton animation for loading states ===== */
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+/* ===== Staggered fade-in animation ===== */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ===== Slide from left/right for step transitions ===== */
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@layer components {
+  .ui-surface {
+    @apply bg-[radial-gradient(circle_at_top,_rgba(37,99,235,0.10),_transparent_45%),linear-gradient(180deg,_#ffffff_0%,_#f7f8fc_42%,_#eef3ff_100%)];
+  }
+
+  .ui-card {
+    @apply bg-card/95 border border-card-border rounded-2xl shadow-[0_14px_40px_-28px_rgba(15,23,42,0.45)] backdrop-blur-sm;
+  }
+
+  .ui-input {
+    @apply w-full bg-white border border-card-border rounded-xl py-3 px-4 text-foreground outline-none transition-all placeholder:text-foreground/40 focus:border-primary focus:ring-4 focus:ring-primary/10;
+  }
+
+  .ui-select {
+    @apply w-full bg-white border border-card-border rounded-xl py-3 px-4 text-foreground outline-none transition-all focus:border-primary focus:ring-4 focus:ring-primary/10;
+  }
+
+  .ui-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold transition-all duration-300;
+  }
+
+  .ui-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white transition-all duration-300 bg-gradient-to-r from-primary to-accent shadow-[0_18px_36px_-18px_rgba(14,165,165,0.85)] hover:brightness-105 hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .ui-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold transition-all duration-300 bg-white border border-card-border text-foreground hover:border-primary/45 hover:bg-primary/5;
+  }
+
+  .ui-link {
+    @apply text-primary font-semibold hover:underline underline-offset-4;
+  }
+
+  /* ===== Skeleton loading placeholder ===== */
+  .ui-skeleton {
+    @apply rounded-xl bg-card-border/60 animate-[skeleton-pulse_1.5s_ease-in-out_infinite];
+  }
+
+  /* ===== Empty state wrapper ===== */
+  .ui-empty {
+    @apply flex flex-col items-center justify-center text-center py-12 px-4;
+  }
+
+  .ui-empty-icon {
+    @apply w-16 h-16 text-foreground/20 mb-4;
+  }
+
+  .ui-empty-title {
+    @apply text-lg font-semibold text-foreground/60 mb-1;
+  }
+
+  .ui-empty-text {
+    @apply text-sm text-foreground/40 max-w-sm;
+  }
+
+  /* ===== Staggered animation classes ===== */
+  .animate-fade-in-up {
+    animation: fade-in-up 0.5s ease-out forwards;
+    opacity: 0;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.4s ease-out forwards;
+    opacity: 0;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.3s ease-out forwards;
+    opacity: 0;
+  }
+
+  .animate-slide-in-right {
+    animation: slide-in-right 0.35s ease-out forwards;
+    opacity: 0;
+  }
+
+  /* Delay variants for staggered animation */
+  .animation-delay-100 { animation-delay: 0.1s; }
+  .animation-delay-200 { animation-delay: 0.2s; }
+  .animation-delay-300 { animation-delay: 0.3s; }
+  .animation-delay-400 { animation-delay: 0.4s; }
+  .animation-delay-500 { animation-delay: 0.5s; }
+
+  /* ===== Step indicator for registration ===== */
+  .ui-step {
+    @apply w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all duration-300;
+  }
+
+  .ui-step-active {
+    @apply bg-primary text-white shadow-md shadow-primary/30;
+  }
+
+  .ui-step-completed {
+    @apply bg-success text-white;
+  }
+
+  .ui-step-inactive {
+    @apply bg-secondary text-foreground/50 border border-card-border;
+  }
+
+  .ui-step-label {
+    @apply text-xs font-medium transition-colors duration-300;
+  }
+
+  .ui-step-label-active {
+    @apply text-primary;
+  }
+
+  .ui-step-label-inactive {
+    @apply text-foreground/40;
+  }
+
+  /* ===== Error boundary styling ===== */
+  .ui-error-boundary {
+    @apply min-h-screen bg-background flex items-center justify-center p-4;
+  }
+
+  .ui-error-card {
+    @apply bg-card border border-error/30 rounded-3xl p-8 text-center max-w-md w-full shadow-xl;
+  }
 }

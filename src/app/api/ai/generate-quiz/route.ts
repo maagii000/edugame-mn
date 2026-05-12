@@ -2,9 +2,13 @@ import { NextResponse } from "next/server";
 
 const DEEPSEEK_API_KEY = process.env.DEEPSEEK_API_KEY;
 
+function getErrorMessage(error: unknown) {
+  return error instanceof Error ? error.message : "Unexpected server error.";
+}
+
 export async function POST(req: Request) {
   try {
-    const { text, grade, subject } = await req.json();
+    const { text, grade, subject, textbookName, chapterName } = await req.json();
 
     if (!text || text.length < 50) {
       return NextResponse.json({ error: "Text too short or missing." }, { status: 400 });
@@ -14,8 +18,13 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "API key missing." }, { status: 500 });
     }
 
+    const textbookContext = textbookName
+      ? `Сурах бичиг: ${textbookName}${chapterName ? `, Бүлэг: ${chapterName}` : ""}`
+      : "";
+
     const prompt = `
 Та бол Монгол улсын ЕБС-ийн ${grade}-р ангийн ${subject} хичээлийн шилдэг багш юм.
+${textbookContext}
 Доорх текстийг уншиж, сурагчдын мэдлэгийг шалгах зорилготой 5 ширхэг 'Олон сонголттой (Multiple Choice)' асуулт боловсруулна уу.
 
 Асуулт бүр дараах шаардлагыг хангасан байна:
@@ -86,8 +95,8 @@ ${text}
 
     return NextResponse.json({ questions });
 
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Error in generate-quiz route:", error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ error: getErrorMessage(error) }, { status: 500 });
   }
 }
